@@ -6,7 +6,9 @@
       "Bash(docker:*)",
       "Bash(bun db:push:*)",
       "Bash(bun run:*)",
-      "Bash(bunx:*)"
+      "Bash(bunx:*)",
+      "Bash(POSTGRES_URL=postgresql://placeholder:placeholder@placeholder:5432/placeholder bun run build)",
+      "Bash(SKIP_ENV_VALIDATION=1 bun run build)"
     ],
     "deny": [],
     "ask": []

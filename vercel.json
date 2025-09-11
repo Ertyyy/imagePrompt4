@@ -2,7 +2,7 @@
   "github": {
     "silent": true
   },
-  "buildCommand": "cd apps/nextjs && POSTGRES_URL=postgresql://placeholder:placeholder@placeholder:5432/placeholder bun run build",
+  "buildCommand": "cd apps/nextjs && SKIP_ENV_VALIDATION=1 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_placeholder CLERK_SECRET_KEY=sk_test_placeholder bun run build",
   "installCommand": "bun install",
   "outputDirectory": "apps/nextjs/.next"
 }

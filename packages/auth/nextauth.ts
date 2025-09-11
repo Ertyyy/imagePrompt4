@@ -35,9 +35,12 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: "/login",
   },
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-expect-error
-  adapter: KyselyAdapter(db),
+  // Only use adapter if database is available
+  ...(process.env.POSTGRES_URL && {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    adapter: KyselyAdapter(db),
+  }),
 
   providers: [
     GitHubProvider({
@@ -47,6 +50,8 @@ export const authOptions: NextAuthOptions = {
     }),
     EmailProvider({
       sendVerificationRequest: async ({ identifier, url }) => {
+        if (!process.env.POSTGRES_URL) return; // Skip during build
+        
         const user = await db
           .selectFrom("User")
           .select(["name", "emailVerified"])
@@ -94,6 +99,14 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async jwt({ token, user }) {
+      if (!process.env.POSTGRES_URL) {
+        // During build, return minimal token
+        if (user) {
+          token.id = user?.id;
+        }
+        return token;
+      }
+      
       const email = token?.email ?? "";
       const dbUser = await db
         .selectFrom("User")
@@ -136,6 +149,9 @@ export function auth(
 }
 
 export async function getCurrentUser() {
+  if (!process.env.POSTGRES_URL) {
+    return null; // Return null during build
+  }
   const session = await getServerSession(authOptions);
   return session?.user;
 }

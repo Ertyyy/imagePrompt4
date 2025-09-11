@@ -36,4 +36,6 @@ interface Database {
   };
 }
 
-export const db = createKysely<Database>();
+export const db = process.env.POSTGRES_URL 
+  ? createKysely<Database>()
+  : ({} as any); // Mock db during build

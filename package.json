@@ -39,5 +39,4 @@
   "dependencies": {
     "@clerk/nextjs": "^6.20.0"
   }
-  //aaa
 }
